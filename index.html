@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#a20e18">
+  <title>NEO RADIO — Live</title>
+  <style>
+    :root {
+      --red: #c51d2a;
+      --deep: #650b12;
+      --cream: #f7e8c9;
+      --ink: #211515;
+      --gold: #e6b85c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--cream);
+      background:
+        radial-gradient(ellipse at 50% 0%, #4b171b 0, transparent 55%),
+        repeating-linear-gradient(0deg, #1a1111 0 3px, #201414 3px 6px);
+      font-family: Georgia, "Times New Roman", serif;
+      min-height: 100vh;
+    }
+    .shell { width: min(960px, calc(100% - 28px)); margin: 30px auto; }
+    .topline {
+      display:flex; justify-content:space-between; align-items:center;
+      gap:12px; color:var(--gold); font: bold 11px/1.4 Arial,sans-serif;
+      letter-spacing: .22em; text-transform:uppercase; padding: 0 4px 12px;
+    }
+    .radio {
+      border: 5px solid #4b2520; border-radius: 28px; padding: 22px;
+      background: linear-gradient(145deg, #d52b35, #8c101b 65%, #570b12);
+      box-shadow: 0 18px 50px #0009, inset 0 2px 2px #ffffff55, inset 0 -7px 16px #3a000088;
+    }
+    .face {
+      border: 2px solid #efb9a0; border-radius: 18px; padding: clamp(18px, 4vw, 36px);
+      background: linear-gradient(160deg, #321b19, #170f10);
+      box-shadow: inset 0 0 22px #000b;
+    }
+    header { text-align:center; }
+    .eyebrow { color:var(--gold); letter-spacing:.3em; font: bold 11px Arial,sans-serif; }
+    h1 { margin: 8px 0 0; font-size: clamp(42px, 9vw, 76px); line-height:.95; letter-spacing:.04em; text-shadow: 0 4px 0 #710d17, 0 7px 18px #000; }
+    .subtitle { margin: 12px 0 24px; color:#f3c9ad; letter-spacing:.18em; font: 12px Arial,sans-serif; }
+    .dial-row { display:flex; justify-content:center; align-items:center; gap:12px; margin: 0 auto 24px; }
+    .dial { width:14px; height:14px; border-radius:50%; background:var(--gold); box-shadow:0 0 12px #e6b85c88; }
+    .frequency { border:1px solid #a85c4d; border-radius:6px; padding:7px 15px; color:#ffdb8c; font:bold 12px Arial,sans-serif; letter-spacing:.2em; }
+    .player {
+      max-width:600px; margin:0 auto; padding:20px; border-radius:12px;
+      background:linear-gradient(180deg,#f5e5c6,#d7bd91); color:var(--ink);
+      border:3px solid #8c6045; box-shadow: inset 0 2px 5px #fff9, 0 8px 18px #0008;
+    }
+    .now { text-align:center; font: bold 10px Arial,sans-serif; letter-spacing:.2em; color:#7a2925; }
+    #track { text-align:center; font-size:21px; margin:8px 0 16px; min-height:26px; }
+    audio { width:100%; height:42px; }
+    .hint { text-align:center; color:#704b3a; font: 11px/1.5 Arial,sans-serif; margin:12px 0 0; }
+    .controls { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:20px; }
+    .control { text-align:center; padding:12px 7px; border:1px solid #9b4c42; border-radius:8px; background:#2a1717; }
+    .control strong { display:block; color:var(--gold); font: bold 10px Arial,sans-serif; letter-spacing:.12em; margin-bottom:5px; }
+    .control span { font-size:13px; color:#f4d8c4; }
+    .lower { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px; }
+    .panel { background:#241515; border:1px solid #87413b; border-radius:12px; padding:18px; }
+    h2 { color:var(--gold); font-size:18px; margin:0 0 10px; }
+    .panel p { color:#e8cdbb; font:13px/1.6 Arial,sans-serif; margin:0; }
+    footer { text-align:center; color:#b88b78; font:10px Arial,sans-serif; letter-spacing:.18em; padding:22px 8px 8px; }
+    @media (max-width:600px) {
+      .radio { padding:10px; border-width:3px; }
+      .face { padding:20px 12px; }
+      .lower { grid-template-columns:1fr; }
+      .controls { gap:6px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="topline"><span>Independent radio</span><span>Est. 2026</span></div>
+    <section class="radio">
+      <div class="face">
+        <header>
+          <div class="eyebrow">YOU'RE TUNED IN TO</div>
+          <h1>NEO RADIO</h1>
+          <div class="subtitle">GOOD MUSIC. GOOD VIBES. ALL DAY.</div>
+          <div class="dial-row"><i class="dial"></i><span class="frequency">LIVE • ONLINE</span><i class="dial"></i></div>
+        </header>
+        <section class="player" aria-label="Radio player">
+          <div class="now">NOW PLAYING</div>
+          <div id="track">NEO RADIO LIVE</div>
+          <audio id="radioPlayer" controls preload="none">
+            <!-- Add your Caster.fm stream URL to the src attribute once you have it. -->
+            <source src="YOUR_CASTER_FM_STREAM_URL" type="audio/mpeg">
+            Your browser does not support audio playback.
+          </audio>
+          <p class="hint" id="playerHint">The live player will work when your station stream link is added.</p>
+        </section>
+        <div class="controls">
+          <div class="control"><strong>CHANNEL</strong><span>NEO 1</span></div>
+          <div class="control"><strong>ON AIR</strong><span>Live music</span></div>
+          <div class="control"><strong>REQUESTS</strong><span>Coming soon</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="lower">
+      <div class="panel">
+        <h2>📅 On the schedule</h2>
+        <p>Show times and presenter details will appear here. The schedule is ready for us to customise.</p>
+      </div>
+      <div class="panel">
+        <h2>📻 More from NEO</h2>
+        <p>Extra channels, song requests and a live listener count can be added as we connect the station services.</p>
+      </div>
+    </section>
+    <footer>NEO RADIO • BROADCASTING GOOD VIBES</footer>
+  </main>
+</body>
+</html>
